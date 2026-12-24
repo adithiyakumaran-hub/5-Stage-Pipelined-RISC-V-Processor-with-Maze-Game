@@ -1,0 +1,7 @@
+Running: xsim.dir/tb_doom_game_behav/xsimk.exe -simmode gui -wdb tb_doom_game_behav.wdb -simrunnum 0 -socket 50253
+Design successfully loaded
+Design Loading Memory Usage: 11136 KB (Peak: 11136 KB)
+Design Loading CPU Usage: 155 ms
+Simulation completed
+Simulation Memory Usage: 13848 KB (Peak: 13848 KB)
+Simulation CPU Usage: 703 ms

@@ -1,0 +1,144 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Tue Dec 22 17:55:59 2026
+| Host         : DESKTOP-R5NIRS5 running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file zedboard_doom_top_control_sets_placed.rpt
+| Design       : zedboard_doom_top
+| Device       : xc7z020
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    66 |
+|    Minimum number of control sets                        |    66 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    96 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    66 |
+| >= 0 to < 4        |     4 |
+| >= 4 to < 6        |     0 |
+| >= 6 to < 8        |     1 |
+| >= 8 to < 10       |     5 |
+| >= 10 to < 12      |     4 |
+| >= 12 to < 14      |     1 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    51 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              14 |            9 |
+| No           | No                    | Yes                    |               6 |            2 |
+| No           | Yes                   | No                     |             771 |          307 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |            1393 |          664 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++--------------+------------------------------------------------------+--------------------------------------------------+------------------+----------------+--------------+
+| Clock Signal |                     Enable Signal                    |                 Set/Reset Signal                 | Slice Load Count | Bel Load Count | Bels / Slice |
++--------------+------------------------------------------------------+--------------------------------------------------+------------------+----------------+--------------+
+|  pixel_clk   |                                                      |                                                  |                1 |              1 |         1.00 |
+|  cpu_clk     | game/system_cpu/data/bfs/engine/direction[1]_i_2_n_0 | game/system_cpu/cpu/SR[0]                        |                1 |              2 |         2.00 |
+|  pixel_clk   |                                                      | pixel_reset/mmcm                                 |                1 |              3 |         3.00 |
+|  cpu_clk     |                                                      | pixel_reset/mmcm                                 |                1 |              3 |         3.00 |
+|  cpu_clk     | game/system_cpu/data/bfs/engine/state[3]_i_1_n_0     | game/system_cpu/cpu/state0                       |                3 |              6 |         2.00 |
+|  cpu_clk     | game/system_cpu/cpu/busy_reg_0[0]                    | cpu_reset/cpu_rst                                |                2 |              8 |         4.00 |
+|  cpu_clk     | game/system_cpu/cpu/busy_reg_1[0]                    | cpu_reset/cpu_rst                                |                1 |              8 |         8.00 |
+|  cpu_clk     | game/system_cpu/cpu/mem_write_q_reg_0[0]             | cpu_reset/cpu_rst                                |                3 |              9 |         3.00 |
+|  cpu_clk     | game/system_cpu/data/bfs/engine/tail[0]              | game/system_cpu/cpu/visited[0]                   |                3 |              9 |         3.00 |
+|  cpu_clk     | game/system_cpu/data/bfs/engine/head[0]              | game/system_cpu/cpu/visited[0]                   |                3 |              9 |         3.00 |
+|  pixel_clk   |                                                      | pixel_reset/rst_reg_0[0]                         |                5 |             10 |         2.00 |
+|  pixel_clk   | game/renderer/E[0]                                   | pixel_reset/SR[0]                                |                5 |             10 |         2.00 |
+|  cpu_clk     | game/system_cpu/data/bfs/engine/probe[0]             | game/system_cpu/cpu/state0                       |                4 |             10 |         2.50 |
+|  cpu_clk     | game/system_cpu/data/bfs/engine/current[0]           | game/system_cpu/cpu/state0                       |                2 |             10 |         5.00 |
+|  cpu_clk     |                                                      |                                                  |                8 |             13 |         1.62 |
+|  cpu_clk     | game/system_cpu/cpu/mem_alu_reg[8]_1[0]              | cpu_reset/cpu_rst                                |                7 |             16 |         2.29 |
+|  cpu_clk     | game/system_cpu/cpu/E[0]                             | game/system_cpu/cpu/state0                       |                4 |             16 |         4.00 |
+|  cpu_clk     |                                                      | controls/count[0][0]_i_1_n_0                     |                6 |             21 |         3.50 |
+|  cpu_clk     |                                                      | controls/count[3][0]_i_1_n_0                     |                6 |             21 |         3.50 |
+|  cpu_clk     |                                                      | controls/count[2][0]_i_1_n_0                     |                6 |             21 |         3.50 |
+|  cpu_clk     |                                                      | controls/count[1][0]_i_1_n_0                     |                6 |             21 |         3.50 |
+|  cpu_clk     |                                                      | controls/count[4][0]_i_1_n_0                     |                6 |             21 |         3.50 |
+|  cpu_clk     |                                                      | game/system_cpu/data/io/second_cycles[0]_i_1_n_0 |                7 |             27 |         3.86 |
+|  pixel_clk   |                                                      | pixel_reset/SR[0]                                |               14 |             32 |         2.29 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[9][31]_i_1_n_0           | cpu_reset/cpu_rst                                |               17 |             32 |         1.88 |
+|  cpu_clk     | game/frames_to_cpu/frame_tick                        | cpu_reset/cpu_rst                                |                8 |             32 |         4.00 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[11][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               24 |             32 |         1.33 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[1][31]_i_1_n_0           | cpu_reset/cpu_rst                                |               13 |             32 |         2.46 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[28][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               17 |             32 |         1.88 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[2][31]_i_1_n_0           | cpu_reset/cpu_rst                                |               25 |             32 |         1.28 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[30][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               21 |             32 |         1.52 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[3][31]_i_1_n_0           | cpu_reset/cpu_rst                                |               16 |             32 |         2.00 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[4][31]_i_1_n_0           | cpu_reset/cpu_rst                                |               19 |             32 |         1.68 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[5][31]_i_1_n_0           | cpu_reset/cpu_rst                                |               11 |             32 |         2.91 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[29][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               17 |             32 |         1.88 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[21][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               18 |             32 |         1.78 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[7][31]_i_1_n_0           | cpu_reset/cpu_rst                                |               23 |             32 |         1.39 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[17][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               12 |             32 |         2.67 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[12][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               15 |             32 |         2.13 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[13][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               12 |             32 |         2.67 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[16][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               22 |             32 |         1.45 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[18][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               14 |             32 |         2.29 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[25][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               18 |             32 |         1.78 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[26][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               21 |             32 |         1.52 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[27][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               16 |             32 |         2.00 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[14][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               14 |             32 |         2.29 |
+|  cpu_clk     | game/system_cpu/cpu/fetch_pc[31]_i_1_n_0             | cpu_reset/cpu_rst                                |               15 |             32 |         2.13 |
+|  cpu_clk     | game/system_cpu/cpu/redirect                         | cpu_reset/cpu_rst                                |                8 |             32 |         4.00 |
+|  cpu_clk     | game/system_cpu/cpu/stall_count[0]_i_1_n_0           | cpu_reset/cpu_rst                                |                8 |             32 |         4.00 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[24][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               19 |             32 |         1.68 |
+|  cpu_clk     | game/system_cpu/cpu/wb_valid                         | cpu_reset/cpu_rst                                |                8 |             32 |         4.00 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[22][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               16 |             32 |         2.00 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[6][31]_i_1_n_0           | cpu_reset/cpu_rst                                |               19 |             32 |         1.68 |
+|  cpu_clk     | game/system_cpu/cpu/if_pc[0]                         | cpu_reset/cpu_rst                                |                7 |             32 |         4.57 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[15][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               13 |             32 |         2.46 |
+|  cpu_clk     | game/system_cpu/cpu/mem_alu_reg[9]_0[0]              | cpu_reset/cpu_rst                                |               22 |             32 |         1.45 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[10][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               13 |             32 |         2.46 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[19][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               17 |             32 |         1.88 |
+|  cpu_clk     | game/frames_to_cpu/frame_tick                        | game/system_cpu/data/io/second_cycles[0]_i_1_n_0 |                8 |             32 |         4.00 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[8][31]_i_1_n_0           | cpu_reset/cpu_rst                                |               13 |             32 |         2.46 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[23][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               19 |             32 |         1.68 |
+|  cpu_clk     | game/system_cpu/data/io/fps[31]_i_1_n_0              | cpu_reset/cpu_rst                                |                8 |             32 |         4.00 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[20][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               16 |             32 |         2.00 |
+|  cpu_clk     | game/system_cpu/cpu/rf/regs[31][31]_i_1_n_0          | cpu_reset/cpu_rst                                |               24 |             32 |         1.33 |
+|  cpu_clk     |                                                      | game/system_cpu/cpu/visited[0]                   |              115 |            192 |         1.67 |
+|  cpu_clk     |                                                      | cpu_reset/cpu_rst                                |              136 |            405 |         2.98 |
++--------------+------------------------------------------------------+--------------------------------------------------+------------------+----------------+--------------+
+
+

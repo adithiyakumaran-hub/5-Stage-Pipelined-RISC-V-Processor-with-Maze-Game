@@ -1,0 +1,123 @@
+# 5-Stage Pipelined RISC-V Processor with Maze Game
+
+## DOOM Maze on ZedBoard
+
+A DOOM-inspired maze game running in programmable logic on a Digilent ZedBoard. A five-stage pipelined RV32I processor executes the game program, a hardware breadth-first search engine provides route hints, and a VGA renderer draws the maze on a monitor.
+
+![Physical ZedBoard demo showing the Medium level](output/images/zedboard-demo-medium.jpg)
+
+The photos above and below show the real board output. The source RTL, simulation material, constraints, Vivado project files, saved implementation run, and PPA reports are included in this repository.
+
+![Physical ZedBoard demo showing the Easy level](output/images/zedboard-demo-easy.jpg)
+
+## Project motivation
+
+The project explores how a small processor and custom digital hardware can work together in an FPGA. The processor handles game control and memory-mapped registers, while dedicated hardware handles maze search and pixel rendering. This makes a practical, visible demo of computer architecture, FPGA design, and hardware/software interfaces.
+
+## What the game does
+
+- Displays a DOOM-themed maze, title, player, exit, and current difficulty over VGA.
+- Provides Easy, Medium, and Hard levels.
+- Moves the player with debounced board buttons and prevents movement through walls.
+- Shows an optional cyan shortest-path hint.
+- Signals a win when the player reaches the exit.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    B[Buttons and switches] --> I[Synchronize and debounce]
+    I --> C[Five-stage RV32I CPU]
+    C <--> M[Instruction and data BRAM]
+    C <--> R[Memory-mapped game registers]
+    R --> G[Player, level and win state]
+    R <--> F[BFS hint engine]
+    G --> T[Tile RAM and DOOM tile shader]
+    F --> T
+    T --> V[VGA renderer]
+    V --> O[VGA monitor]
+```
+
+The CPU has the standard five pipeline stages: instruction fetch, decode, execute, memory access, and write-back. It runs the game program stored in BRAM and accesses game controls through memory-mapped I/O (MMIO), which lets software read and write hardware registers using addresses. A clock-domain crossing (CDC) synchronizer transfers game state safely between the 100 MHz CPU clock and 25.2 MHz VGA clock.
+
+## BFS hint algorithm
+
+Breadth-first search (BFS) finds a shortest route in a maze where each move has equal cost:
+
+1. Add the player's current tile to a FIFO queue and mark it visited.
+2. Remove the oldest queued tile and examine its open neighbors.
+3. Mark each newly found neighbor visited, record how it was reached, and add it to the queue.
+4. Stop when the exit is found or the queue is empty.
+5. Trace the recorded predecessors back from the exit to identify the next move for the hint.
+
+The search runs in hardware. Moving the player or restarting cancels an active search so hints stay tied to the current game state.
+
+## ZedBoard controls
+
+| Input | Action |
+| --- | --- |
+| Up, right, down, left buttons | Move |
+| Center button | Restart the current level |
+| SW0 | Toggle the cyan BFS route hint |
+| SW2:SW1 = `00` | Easy |
+| SW2:SW1 = `01` | Medium |
+| SW2:SW1 = `10` or `11` | Hard |
+| LD7 | Lights after winning |
+| VGA connector | Monitor output |
+
+The XDC assumes Vadj is set to 1.8 V for the relevant I/O banks. Check the board jumper setting before programming.
+
+## Repository layout
+
+```text
+5-Stage-Pipelined-RISC-V-Processor-with-Maze-Game/
+├── README.md
+├── rtl/                         # Processor, game, BFS, memory and VGA modules
+├── tb/                          # SystemVerilog testbenches and memory vectors
+├── constraints/                 # ZedBoard pin and clock constraints
+├── vivado/                      # .xpr, saved Vivado project folders and scripts
+│   └── scripts/
+└── output/
+    ├── images/                  # Physical board output photos and previews
+    ├── ppa/                     # Timing, utilization, power and DRC reports
+    └── bitstream/               # Freshly generated bitstream
+```
+
+## Simulation
+
+Self-checking testbenches are in [`tb/testbenches`](tb/testbenches), with their input vectors and game memory image in [`tb/vectors`](tb/vectors). The project’s completed regression covered the ALU, register file, decoder, processor pipeline, BRAM, MMIO, BFS, video output, levels, hints, and board input conditioning. Each testbench prints a `PASS` summary and finishes when its checks pass.
+
+## Vivado project and bitstream
+
+Open [`vivado/maze_rv32i_zedboard.xpr`](vivado/maze_rv32i_zedboard.xpr) in Vivado 2025.2. The project uses the Zynq-7000 part `xc7z020clg484-1` and has top module `zedboard_doom_top`. Its saved Vivado folders and completed implementation run are included under `vivado/`.
+
+To rebuild from the repository root:
+
+```powershell
+vivado -mode batch -source vivado/scripts/build_zedboard.tcl
+```
+
+The script runs synthesis and implementation, creates PPA reports in `output/ppa/`, and writes a bitstream to `output/bitstream/zedboard_doom.bit` when setup and hold timing pass. Temporary fresh-run data goes to `output/vivado-build/`.
+
+## PPA results
+
+The included reports are from the implemented ZedBoard design. Timing passed with zero failing setup or hold endpoints.
+
+| Metric | Result |
+| --- | ---: |
+| Device | Zynq-7000 `xc7z020clg484-1` |
+| Slice LUTs | 2,274 |
+| Slice registers | 2,184 |
+| BRAM tiles | 2.5 |
+| Setup WNS | +0.221 ns |
+| Hold WHS | +0.079 ns |
+| Failing setup/hold endpoints | 0 / 0 |
+| Estimated on-chip power | 0.265 W |
+
+See [`output/ppa`](output/ppa) for timing, utilization, power, and DRC reports. These are implementation estimates and reports for the configured Vivado design.
+
+## Scope
+
+This is an educational implementation of the project’s RV32I instruction subset. It uses aligned word accesses and programmable logic on the ZedBoard; it does not require a Zynq processing-system block.
+
+
