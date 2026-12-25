@@ -153,6 +153,19 @@ The included reports are from the implemented ZedBoard design. Timing passed wit
 | Failing setup/hold endpoints | 0 / 0 |
 | Estimated on-chip power | 0.265 W |
 
+
+### Detailed implementation reports
+
+| Report | File |
+|---|---|
+| Implementation timing | [implemented_timing.rpt](output/ppa/implemented_timing.rpt) |
+| Resource utilization | [implemented_utilization.rpt](output/ppa/implemented_utilization.rpt) |
+| Power estimation | [implemented_power.rpt](output/ppa/implemented_power.rpt) |
+| Design Rule Check | [implemented_drc.rpt](output/ppa/implemented_drc.rpt) |
+| BFS synthesis timing | [bfs_synthesis_timing.rpt](output/ppa/bfs_synthesis_timing.rpt) |
+| BFS synthesis utilization | [bfs_synthesis_utilization.rpt](output/ppa/bfs_synthesis_utilization.rpt) |
+
+
 See [`output/ppa`](output/ppa) for timing, utilization, power, and DRC reports. These are implementation estimates and reports for the configured Vivado design.
 
 ## Scope
