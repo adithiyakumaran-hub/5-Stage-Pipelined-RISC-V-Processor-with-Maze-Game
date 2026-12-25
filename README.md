@@ -28,20 +28,31 @@ The project explores how a small processor and custom digital hardware can work 
 - Shows an optional cyan shortest-path hint.
 - Signals a win when the player reaches the exit.
 
+
 ## Architecture
 
 ```mermaid
-flowchart LR
-    B[Buttons and switches] --> I[Synchronize and debounce]
-    I --> C[Five-stage RV32I CPU]
-    C <--> M[Instruction and data BRAM]
-    C <--> R[Memory-mapped game registers]
-    R --> G[Player, level and win state]
-    R <--> F[BFS hint engine]
-    G --> T[Tile RAM and DOOM tile shader]
-    F --> T
-    T --> V[VGA renderer]
-    V --> O[VGA monitor]
+flowchart TD
+    A[Board Buttons and Switches] --> B[Input Synchronization and Debouncing]
+    B --> C[Five-Stage RV32I Pipeline]
+
+    subgraph CPU[RV32I Processor]
+        D[Instruction Fetch] --> E[Instruction Decode]
+        E --> F[Execute]
+        F --> G[Memory Access]
+        G --> H[Write Back]
+    end
+
+    I[Instruction and Data BRAM] <--> D
+    CPU <--> J[Memory-Mapped I/O]
+
+    J <--> K[Game Control Registers]
+    K <--> L[Hardware BFS Accelerator]
+
+    K --> M[Tile RAM and DOOM Tile Shader]
+    L --> M
+    M --> N[VGA Renderer]
+    N --> O[VGA Monitor]
 ```
 
 The CPU has the standard five pipeline stages: instruction fetch, decode, execute, memory access, and write-back. It runs the game program stored in BRAM and accesses game controls through memory-mapped I/O (MMIO), which lets software read and write hardware registers using addresses. A clock-domain crossing (CDC) synchronizer transfers game state safely between the 100 MHz CPU clock and 25.2 MHz VGA clock.
