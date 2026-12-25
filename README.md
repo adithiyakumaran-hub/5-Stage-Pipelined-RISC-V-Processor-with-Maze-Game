@@ -1,4 +1,10 @@
 # 5-Stage Pipelined RISC-V Processor with Maze Game
+![Architecture](https://img.shields.io/badge/Architecture-RV32I-blue)
+![Pipeline](https://img.shields.io/badge/Pipeline-5--Stage-orange)
+![FPGA](https://img.shields.io/badge/Platform-ZedBoard-green)
+![HDL](https://img.shields.io/badge/HDL-Verilog-blue)
+![BFS](https://img.shields.io/badge/Hardware-BFS%20Accelerator-purple)
+![Timing](https://img.shields.io/badge/Timing-Passed-brightgreen)
 
 ## DOOM Maze on ZedBoard
 
