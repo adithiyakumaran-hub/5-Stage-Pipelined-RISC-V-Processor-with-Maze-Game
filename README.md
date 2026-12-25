@@ -104,6 +104,28 @@ The XDC assumes Vadj is set to 1.8 V for the relevant I/O banks. Check the board
 
 Self-checking testbenches are in [`tb/testbenches`](tb/testbenches), with their input vectors and game memory image in [`tb/vectors`](tb/vectors). The project’s completed regression covered the ALU, register file, decoder, processor pipeline, BRAM, MMIO, BFS, video output, levels, hints, and board input conditioning. Each testbench prints a `PASS` summary and finishes when its checks pass.
 
+### Testbench inventory
+
+| Testbench | Verification focus |
+|---|---|
+| `tb_alu.sv` | Arithmetic and logic unit |
+| `tb_register_file.sv` | Register file |
+| `tb_instruction_decoder.sv` | Instruction decoding |
+| `tb_pipelined_cpu.sv` | Processor pipeline |
+| `tb_sync_bram.sv` | Synchronous BRAM |
+| `tb_cpu_bram.sv` | CPU and BRAM integration |
+| `tb_data_bus.sv` | Data bus |
+| `tb_cpu_mmio.sv` | CPU and MMIO integration |
+| `tb_bfs_engine.sv` | BFS search engine |
+| `tb_bfs_mmio.sv` | BFS and MMIO integration |
+| `tb_doom_game.sv` | Game logic |
+| `tb_doom_hints.sv` | Route hint functionality |
+| `tb_cpu_video.sv` | CPU and video integration |
+| `tb_vga_renderer.sv` | VGA rendering |
+| `tb_level_label.sv` | Level display |
+| `tb_board_inputs.sv` | Board input conditioning |
+
+
 ## Vivado project and bitstream
 
 Open [`vivado/maze_rv32i_zedboard.xpr`](vivado/maze_rv32i_zedboard.xpr) in Vivado 2025.2. The project uses the Zynq-7000 part `xc7z020clg484-1` and has top module `zedboard_doom_top`. Its saved Vivado folders and completed implementation run are included under `vivado/`.
