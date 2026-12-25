@@ -97,8 +97,10 @@ The XDC assumes Vadj is set to 1.8 V for the relevant I/O banks. Check the board
 └── output/
     ├── images/                  # Physical board output photos and previews
     ├── ppa/                     # Timing, utilization, power and DRC reports
-    └── bitstream/               # Freshly generated bitstream
+    └── bitstream/               # Generated locally by the Vivado build script
 ```
+**Note:** The generated `.bit` file is not committed to this repository.
+Run the Vivado build script to generate it locally after successful timing checks.
 
 ## Simulation
 
